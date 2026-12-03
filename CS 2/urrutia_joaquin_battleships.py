@@ -38,6 +38,7 @@ def color_text(text, color_name):
 
 
 def input_colored_text(text, color):
+
     return input(color_text(text, color))
 
 
@@ -48,8 +49,8 @@ def user_displayed_battle_ship_board(battle_ship_board):
     Args:
         battle_ship_board(list)
     
-    Retunrs:
-        none
+    Returns:
+        None
 
     '''
     print("YOUR BOARD")
@@ -74,9 +75,8 @@ def display_computer_board(computer_battle_ship_board ):
     Args:
         battle_ship_board(list)
     
-    Retunrs:
-        none
-
+    Returns
+        None
     '''
     print("COMPUTER BOARD")
     print("-----------------------------------------")
@@ -138,33 +138,33 @@ def get_user_ship_location(battle_ship_board):
     counter = 0
     message = ""                                                                                              #empty string that eventually will store a message about the players ship placement
 
-    #Untill the user places 4 ships, the loop will continue
+    #Until the user places 4 ships, the loop will continue
     while counter < 5:
 
         try:
             row = input("Enter Row (A-E): ").upper()
 
-            if len(row) != 1 or row not in ["A", "B", "C", "D", "E"]:              #If the length of row is not 1 or not in the possible choice (A-E)
-                message = "Invalid row. Please enter a letter between A and E."    #this message will be displayed to user to notify them of mistake
+            if len(row) != 1 or row not in ["A", "B", "C", "D", "E"]:               #If the length of row is not 1 or not in the possible choice (A-E)
+                message = "Invalid row. Please enter a letter between A and E."     #this message will be displayed to user to notify them of mistake
                 print(message)
                 continue
 
-            column = int(input("Enter Column (1-5): ")) - 1                        #efficient way of getting integers of board to correspond with computer language. 
+            column = int(input("Enter Column (1-5): ")) - 1                         #efficient way of getting integers of board to correspond with computer language. 
 
-            if column < 0 or column > 4:                                            
+            if column < 0 or column > 4:                                            #sets a parameter of the range in wich the user can input           
                 message = "Invalid column. Please enter a number between 1 and 5."
                 print(message)
                 continue
 
-            row = ["A", "B", "C", "D", "E"].index(row)
+            row = ["A", "B", "C", "D", "E"].index(row)                              #converts the user letter input to a letter
 
             if battle_ship_board[row][column] != "-":                               #validates if user choice is already taken for ships
                 message = "Location already chosen. Please choose another location."
                 print(message)
                 continue
 
-            player_moves.append([row, column])
-            battle_ship_board[row][column] = "⛴"
+            player_moves.append([row, column])                                       #adds the row and column to the ringally empty player_move list in the foramt row, column
+            battle_ship_board[row][column] = "⛴"                                    #converst the choice of the user to a ship on battle_ship_board
 
             counter += 1
             message = "Ship successfully placed!"
@@ -186,15 +186,16 @@ def computer_ship_location(computer_battle_ship_board):
     Returns:
         computer_moves(int)
     '''
-    computer_moves = []
-    counter = 0
+    computer_moves = []                                                           #empty list that will include compute ship locations in the format [row, column]
+    counter = 0                                                                   #sets counter to 0
 
+    #gets computer ship locations 5 times to get 5 ships. simultaneously checks if computer ship placement is possible.
     while counter < 5:
 
         row = random.randint(0, 4)                                                #randomly chooses an integer within 1-5
         column = random.randint(0, 4)                                             #randomly chooses a column within 1-5
 
-        if computer_battle_ship_board[row][column] == "-":
+        if computer_battle_ship_board[row][column] == "-":                        #makes sure the computer ship placmenet is possible
 
             computer_battle_ship_board[row][column] = "⛴"                       #replaces "-" with ⛴
             computer_moves.append([row, column])
@@ -219,9 +220,9 @@ def get_player_order(player1, player2):
     Returns:
         first(str)-first player to move
     '''
-    first = random.choice([player1, player2])                                      
-
-    return first
+    first = random.choice([player1, player2])                                        #randomly chooses from either player1(user) and player2(computer) for order of play                      
+ 
+    return first      #saves this to main function
 
 
 def player_attack_move(player1, blank_battle_ship_board):
@@ -244,7 +245,7 @@ def player_attack_move(player1, blank_battle_ship_board):
         try:
             attack_row = input(f"{player1}, enter the row you want to attack (A-E): ").upper()
 
-            if len(attack_row) != 1 or attack_row not in rows:
+            if len(attack_row) != 1 or attack_row not in rows:                        #
                 print("Invalid row. Please enter a letter between A and E.")
                 continue
 
@@ -269,7 +270,7 @@ def player_attack_move(player1, blank_battle_ship_board):
 def computer_attack_move(battle_ship_board):
     '''
         Description:
-            Radnomly chooses integers that correpons to the battle_ship board. If its a valid choice, the attack on the user's board will be saved.
+            Randomly chooses integers that correpons to the battle_ship board. If its a valid choice, the attack on the user's board will be saved.
         
         Args:
            battle_ship_board(list)
@@ -293,7 +294,7 @@ def computer_attack_move(battle_ship_board):
 def ship_hit_computer(battle_ship_board, attack_row, attack_column, computer_hits):
     '''
         Description:
-            if the attack-row or attack_cimulmn from computer is a ship on the users board, replace the ship with grave. If its a "-" then replace that with ⚪
+            if the attack-row or attack_column from computer is a ship on the users board, replace the ship with grave. If its a "-" then replace that with ⚪
 
         Args:
            battle_ship_board(list)
@@ -307,6 +308,7 @@ def ship_hit_computer(battle_ship_board, attack_row, attack_column, computer_hit
             computer_hits(int)
    
     '''
+    #if the computers attack_move hits a ship on player board, replace the ship witt graveyard of battle_ship_board (user board)
 
     if battle_ship_board[attack_row][attack_column] == "⛴":                                                              #if the attack_row and attack_column is a ship on user battle ship board, replace that slot  
     
@@ -344,7 +346,7 @@ def ship_hit_player(computer_battle_ship_board, attack_row, attack_column,blank_
             computer_hits(int)
    
     ''' 
- 
+    #if the player's attack_move hits a ship on computer board, replace the ship wit graveyard and transfer that to display_battle_ship_board
     if computer_battle_ship_board[attack_row][attack_column] == "⛴":                                                #if the attack_row and attack_column is empty, replace that slot of the computer_battle_board has a ship 
     
         blank_battle_ship_board[attack_row][attack_column] = "🪦"                                                   #replaces "⛴" with "🪦"                                    
@@ -363,7 +365,7 @@ def ship_hit_player(computer_battle_ship_board, attack_row, attack_column,blank_
         return False, player_hits + 0                                                                                 #if miss, then no additon to player_hits is saved
   
 
-def check_winner(player1, player2, computer_hits, player_hits, game_over=False):
+def check_winner(player1, player2, computer_hits, player_hits, game_over):
     '''
         Description:
             Checks for winner depending on the player_hits and computer_hits scores
@@ -377,6 +379,7 @@ def check_winner(player1, player2, computer_hits, player_hits, game_over=False):
         Returns:
             returns a string of who wins
     ''' 
+    #
     if player_hits == 5:
         return f"{player1} wins and {player2} loses"
 
@@ -393,7 +396,7 @@ def check_winner(player1, player2, computer_hits, player_hits, game_over=False):
         else:
             return f"Tie game! Both {player1} and {player2} had {player_hits} hits."
     
-    return None
+   
     
 def main():
     '''
@@ -406,8 +409,8 @@ def main():
             none
    
     ''' 
-    player1 = input("Input your username:   ")
-    player2 = "computer"
+    player1 = input("Input your username:   ")                      #player1 (user)  is defined by the username the user chooses to have     
+    player2 = "computer"                                            #variable for computer
 
     formatted_text = color_text(f"Ok {player1} this is how the game works,", "red")
 
@@ -479,10 +482,7 @@ def main():
     first = get_player_order(player1, player2)
 
     print(first, "goes first!")
-    print("Ok to determine hits and misses, here is a key:"
-              "💨 = MISS" "|"
-              "🪦 = HIT"
-        )
+    print("Ok to determine hits and misses, here is a key:" "💨 = MISS" "|""🪦 = HIT")
     
     display_blank_battle_ship_board(blank_battle_ship_board)
     moves = 0
@@ -490,25 +490,25 @@ def main():
     computer_hits = 0
 
    
-    while moves < 35:
+    while moves < 35:         #I chose 35 because when I tested 20, niether player ever won (I also orignally had 4 ships)                                                                                       
 
-        # PLAYER MOVE
+        #Player move
         attack_row, attack_column, msg = player_attack_move(player1, blank_battle_ship_board)
         print(msg)
 
 
-        hit, player_hits = ship_hit_player(computer_battle_ship_board,attack_row, attack_column,blank_battle_ship_board,player_hits)
+        hit, player_hits = ship_hit_player(computer_battle_ship_board,attack_row, attack_column,blank_battle_ship_board,player_hits)              #sets "hit" and "player_hits" as the result of ship_hit_player, "hit" being the place holder for true and false, and "computer_hits" when the hit is true.
 
         moves += 1
 
-        # CHECK WINNER
-        winner = check_winner(player1, player2, computer_hits, player_hits, game_over=(moves >= 35))                                              #Checks if a player sank all 4 ships or if the move limit is reached, returning a win/tie message or None                                      #
+        #Check Winner
+        winner = check_winner(player1, player2, computer_hits, player_hits, game_over=(moves >= 35))                                              #Checks if a player sank all 5 ships or if the move limit is reached, returning a win/tie message or None                                      
 
         if winner:
             print(winner)
             break
 
-        # COMPUTER MOVE
+        #Computer Move
         print("Computer's turn!")
         time.sleep(1)
 
@@ -516,12 +516,12 @@ def main():
 
         print("Computer attacks row", attack_row + 1, "column", attack_column + 1)
 
-        hit, computer_hits = ship_hit_computer(battle_ship_board,attack_row,attack_column,computer_hits)
+        hit, computer_hits = ship_hit_computer(battle_ship_board,attack_row,attack_column,computer_hits)                                         #sets "hit" and "computer_hits" as the result of ship_hit_computer, "hit" being the place holder for true and false, and "computer_hits" when "hit" is true.
 
         moves += 1
 
         # CHECK WINNER
-        winner = check_winner(player1, player2, computer_hits, player_hits, game_over=(moves >= 35))                                              #Checks if a player sank all 4 ships or if the move limit is reached, returning a win/tie message or None
+        winner = check_winner(player1, player2, computer_hits, player_hits, game_over=(moves >= 35))                                              #Checks if a player sank all 5 ships or if the move limit is reached, returning a win/tie message or None
 
         if winner:
             print(winner)
